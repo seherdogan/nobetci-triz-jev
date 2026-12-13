@@ -18,9 +18,9 @@
 | Öncesi: her alarm çağrı | 32,6 (27–35) | 23,2 (21–25) | %0,0 (0/22) | 0,0 dk | 63,0 dk | — |
 | Uzlaşma: yalnız critical | 12,6 (11–14) | 10,2 (8–12) | %59,1 (13/22) | 9,8 dk | 147,6 dk | — |
 | Yalnız birleştirme | 18,4 (17–19) | 14,0 (14–14) | %0,0 (0/22) | 0,0 dk | 66,4 dk | — |
-| Sonrası: birleştirme + Jev | ölçülmedi | ölçülmedi | ölçülmedi | ölçülmedi | ölçülmedi | ölçülmedi |
+| Sonrası: birleştirme + Jev | 4,8 (3–6) | 0,4 (0–1) | %0,0 (0/22) | 0,0 dk | 194,6 dk | 234,2 ms |
 
-5 koşu, tohumlar 1, 2, 3, 4, 5; her politika aynı alarm akışını gördü. Parantez içi en az–en çok. Jev satırı API anahtarı olmadan ölçülemez.
+5 koşu, tohumlar 1, 2, 3, 4, 5; her politika aynı alarm akışını gördü. Parantez içi en az–en çok. Model: `typesafe/jev-1.14`. Jev'in karar veremeyip insana bıraktığı alarm: 2.
 <!-- olcum:bitti -->
 
 ## Çalıştırma
@@ -44,6 +44,9 @@ Her kararın süresi ekranda ms olarak yazar. Süre istemcide ölçülür ve ağ
 - Doğru cevapları ikinci bir kişi kontrol etmedi. "Sabaha bilet" ile "Sustur" arasındaki sınır tartışılabilir.
 - Mühendisin yorgunluğu modellenmedi. "Öncesi" satırındaki %0 kaçırma, gecede ortalama 33 çağrının hepsine bakıldığını varsayar.
 - Aynı servisin aynı kontrolünde üst üste binen iki ayrı olayı ayırt etmiyor; ikisi tek kayıtta birleşir.
+- 22 olayda sıfır kaçırma, gerçek hayatta da kaçmayacağı anlamına gelmez. Senaryolardaki bağlam notları açık yazılmış; eksik ya da yanıltıcı bağlam denenmedi.
+- Kararlar tam kararlı değil. E-posta kotası alarmı %50 sınırına yakın; aynı gece tekrar oynatılınca bazen telefonu çaldırıyor, bazen çaldırmıyor.
+- Karar süresi genelde 200–400 ms, ama tabloya girmeyen denemelerde 3 saniyeyi geçen iki karar görüldü. Nedeni araştırılmadı.
 - PagerDuty gibi gerçek bir çağrı sistemine bağlı değil.
 
 ## Çözüm nasıl çalışıyor?
