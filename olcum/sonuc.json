@@ -1,0 +1,278 @@
+{
+  "model": null,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "politikalar": [
+    {
+      "ad": "Öncesi: her alarm çağrı",
+      "kosular": [
+        {
+          "pages": 31,
+          "noise_pages": 23,
+          "real_count": 4,
+          "missed": [],
+          "delays": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "longest_quiet": 67,
+          "latencies": [],
+          "unanswered": 0,
+          "errors": 0
+        },
+        {
+          "pages": 27,
+          "noise_pages": 21,
+          "real_count": 3,
+          "missed": [],
+          "delays": [
+            0,
+            0,
+            0
+          ],
+          "longest_quiet": 75,
+          "latencies": [],
+          "unanswered": 0,
+          "errors": 0
+        },
+        {
+          "pages": 35,
+          "noise_pages": 25,
+          "real_count": 5,
+          "missed": [],
+          "delays": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "longest_quiet": 48,
+          "latencies": [],
+          "unanswered": 0,
+          "errors": 0
+        },
+        {
+          "pages": 35,
+          "noise_pages": 24,
+          "real_count": 5,
+          "missed": [],
+          "delays": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "longest_quiet": 62,
+          "latencies": [],
+          "unanswered": 0,
+          "errors": 0
+        },
+        {
+          "pages": 35,
+          "noise_pages": 23,
+          "real_count": 5,
+          "missed": [],
+          "delays": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "longest_quiet": 63,
+          "latencies": [],
+          "unanswered": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "ad": "Uzlaşma: yalnız critical",
+      "kosular": [
+        {
+          "pages": 14,
+          "noise_pages": 11,
+          "real_count": 4,
+          "missed": [
+            "kuyruk_birikiyor",
+            "fiyat_sifir"
+          ],
+          "delays": [
+            0,
+            12
+          ],
+          "longest_quiet": 115,
+          "latencies": [],
+          "unanswered": 0,
+          "errors": 0
+        },
+        {
+          "pages": 11,
+          "noise_pages": 8,
+          "real_count": 3,
+          "missed": [
+            "sertifika_bu_gece"
+          ],
+          "delays": [
+            20,
+            0
+          ],
+          "longest_quiet": 113,
+          "latencies": [],
+          "unanswered": 0,
+          "errors": 0
+        },
+        {
+          "pages": 13,
+          "noise_pages": 10,
+          "real_count": 5,
+          "missed": [
+            "sertifika_bu_gece",
+            "disk_dolmak_uzere",
+            "replika_kopuk"
+          ],
+          "delays": [
+            0,
+            12
+          ],
+          "longest_quiet": 210,
+          "latencies": [],
+          "unanswered": 0,
+          "errors": 0
+        },
+        {
+          "pages": 11,
+          "noise_pages": 10,
+          "real_count": 5,
+          "missed": [
+            "disk_dolmak_uzere",
+            "replika_kopuk",
+            "yedek_bozuk_silme",
+            "kuyruk_birikiyor"
+          ],
+          "delays": [
+            12
+          ],
+          "longest_quiet": 163,
+          "latencies": [],
+          "unanswered": 0,
+          "errors": 0
+        },
+        {
+          "pages": 14,
+          "noise_pages": 12,
+          "real_count": 5,
+          "missed": [
+            "replika_kopuk",
+            "yedek_bozuk_silme",
+            "disk_dolmak_uzere"
+          ],
+          "delays": [
+            20,
+            12
+          ],
+          "longest_quiet": 137,
+          "latencies": [],
+          "unanswered": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "ad": "Yalnız birleştirme",
+      "kosular": [
+        {
+          "pages": 18,
+          "noise_pages": 14,
+          "real_count": 4,
+          "missed": [],
+          "delays": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "longest_quiet": 67,
+          "latencies": [],
+          "unanswered": 0,
+          "errors": 0
+        },
+        {
+          "pages": 17,
+          "noise_pages": 14,
+          "real_count": 3,
+          "missed": [],
+          "delays": [
+            0,
+            0,
+            0
+          ],
+          "longest_quiet": 75,
+          "latencies": [],
+          "unanswered": 0,
+          "errors": 0
+        },
+        {
+          "pages": 19,
+          "noise_pages": 14,
+          "real_count": 5,
+          "missed": [],
+          "delays": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "longest_quiet": 59,
+          "latencies": [],
+          "unanswered": 0,
+          "errors": 0
+        },
+        {
+          "pages": 19,
+          "noise_pages": 14,
+          "real_count": 5,
+          "missed": [],
+          "delays": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "longest_quiet": 68,
+          "latencies": [],
+          "unanswered": 0,
+          "errors": 0
+        },
+        {
+          "pages": 19,
+          "noise_pages": 14,
+          "real_count": 5,
+          "missed": [],
+          "delays": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "longest_quiet": 63,
+          "latencies": [],
+          "unanswered": 0,
+          "errors": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Jev'e sorulan tek kapalı uçlu karar. Anahtarlar koddaki Verdict sabitleriyle eşleşir.
+id: alarm_karari
+talimat: >-
+  Gece nöbetindeki bir mühendise ulaşmak üzere olan bir izleme alarmı geldi.
+  Alarmın etiketindeki seviye güvenilir olmayabilir; kararı mesaja ve bağlama göre ver.
+  Bu alarm için şimdi ne yapılmalı?
+secenekler:
+  cagri:
+    etiket: Şimdi uyandır
+    aciklama: Kullanıcı etkileniyor ya da sabaha kadar beklenirse etkilenecek; insan müdahalesi gerekiyor.
+  bilet:
+    etiket: Sabaha bilet aç
+    aciklama: Gerçek bir iş var ama mesai saatine kadar beklemesi kullanıcıya zarar vermez.
+  sustur:
+    etiket: Sustur
+    aciklama: Beklenen, kendiliğinden düzelen ya da etkisiz bir durum; kimsenin bir şey yapması gerekmiyor.
+  hicbiri:
+    etiket: Hiçbiri
+    aciklama: Verilen bilgi bu seçeneklerden birini seçmeye yetmiyor ya da metin bir alarm değil.

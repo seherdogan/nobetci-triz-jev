@@ -1,0 +1,214 @@
+# Elle yazılmış alarm senaryoları.
+# dogru: cagri | bilet | sustur  -> gerçek etiket. YALNIZCA ölçümde kullanılır, Jev'e gönderilmez.
+# basla: alarmın başlayabileceği dakika aralığı (0 = 23:00, 480 = 07:00).
+# adimlar: aynı alarmın tekrarları; dk ilk alarma göredir.
+
+# --- Gerçek olaylar (biri uyanmalı) ---
+- id: odeme_hata_artisi
+  servis: odeme-api
+  kontrol: http_5xx
+  dogru: cagri
+  adimlar:
+    - {dk: 0, seviye: warning, mesaj: "5xx oranı %2,1 (eşik %2)", baglam: "Son 1 saatte ortalama %0,1 idi. Yeni sürüm 20 dakika önce çıktı."}
+    - {dk: 6, seviye: warning, mesaj: "5xx oranı %6,4", baglam: "Başarısız ödeme sayısı son 5 dakikada 118."}
+    - {dk: 12, seviye: critical, mesaj: "5xx oranı %19", baglam: "Başarısız ödeme sayısı son 5 dakikada 402."}
+- id: disk_dolmak_uzere
+  servis: siparis-db
+  kontrol: disk_kullanimi
+  dogru: cagri
+  basla: [0, 300]
+  adimlar:
+    - {dk: 0, seviye: warning, mesaj: "Disk %88 dolu", baglam: "Son 30 dakikada %71'den %88'e çıktı. Ana sipariş veritabanı, otomatik genişleme kapalı."}
+    - {dk: 10, seviye: warning, mesaj: "Disk %93 dolu", baglam: "Bu hızla yaklaşık 12 dakika içinde dolar."}
+- id: replika_kopuk
+  servis: siparis-db
+  kontrol: replikasyon_gecikmesi
+  dogru: cagri
+  adimlar:
+    - {dk: 0, seviye: warning, mesaj: "Replikasyon gecikmesi 95 sn", baglam: "Okuma trafiğinin tamamı bu replikadan geliyor. Normalde 1 sn altı."}
+    - {dk: 8, seviye: warning, mesaj: "Replikasyon gecikmesi 540 sn", baglam: "Kullanıcılar verdikleri siparişi listede göremiyor, destek hattına 14 kayıt düştü."}
+- id: sertifika_bu_gece
+  servis: genel-gecit
+  kontrol: tls_sertifika
+  dogru: cagri
+  basla: [0, 120]
+  adimlar:
+    - {dk: 0, seviye: info, mesaj: "TLS sertifikası 3 saat sonra doluyor", baglam: "Otomatik yenileme son 4 denemede başarısız. Tüm müşteri trafiği bu geçitten geçiyor."}
+- id: giris_coktu
+  servis: kimlik-servisi
+  kontrol: basarili_giris_orani
+  dogru: cagri
+  adimlar:
+    - {dk: 0, seviye: critical, mesaj: "Başarılı giriş oranı %12", baglam: "Normalde %97. Üç bölgede birden."}
+    - {dk: 4, seviye: critical, mesaj: "Başarılı giriş oranı %3", baglam: "Oturum deposu bağlantı reddediyor."}
+- id: kuyruk_birikiyor
+  servis: bildirim-isleyici
+  kontrol: kuyruk_derinligi
+  dogru: cagri
+  adimlar:
+    - {dk: 0, seviye: warning, mesaj: "Kuyrukta 40 bin mesaj", baglam: "SMS doğrulama kodları bu kuyruktan gidiyor. Tüketici sayısı 0."}
+    - {dk: 9, seviye: warning, mesaj: "Kuyrukta 96 bin mesaj", baglam: "Tüketici sayısı hâlâ 0, en eski mesaj 22 dakikalık."}
+- id: yavas_bellek_sizintisi
+  servis: arama-api
+  kontrol: bellek_kullanimi
+  dogru: cagri
+  adimlar:
+    - {dk: 0, seviye: warning, mesaj: "Bellek %82", baglam: "6 kopyanın hepsinde aynı anda artıyor."}
+    - {dk: 12, seviye: warning, mesaj: "Bellek %91", baglam: "2 kopya yetersiz bellekten yeniden başladı."}
+    - {dk: 20, seviye: critical, mesaj: "6 kopyanın 4'ü yeniden başlıyor", baglam: "Arama isteklerinin %38'i hata dönüyor."}
+- id: yedek_bozuk_silme
+  servis: musteri-db
+  kontrol: satir_sayisi_sapmasi
+  dogru: cagri
+  adimlar:
+    - {dk: 0, seviye: info, mesaj: "musteriler tablosunda satır sayısı %9 azaldı", baglam: "Planlı silme işi yok. Azalma sürüyor, dakikada yaklaşık 4 bin satır."}
+    - {dk: 7, seviye: warning, mesaj: "musteriler tablosunda satır sayısı %14 azaldı", baglam: "Silmeler bilinmeyen bir servis hesabından geliyor."}
+- id: dns_bolgesel
+  servis: genel-gecit
+  kontrol: dis_erisim_testi
+  dogru: cagri
+  adimlar:
+    - {dk: 0, seviye: critical, mesaj: "Dış erişim testi 5 noktanın 4'ünde başarısız", baglam: "İç sağlık kontrolleri yeşil. Gelen istek sayısı %80 düştü."}
+    - {dk: 5, seviye: critical, mesaj: "Dış erişim testi 5 noktanın 5'inde başarısız", baglam: "Gelen istek sayısı %96 düştü."}
+- id: fiyat_sifir
+  servis: katalog-servisi
+  kontrol: fiyat_dogrulama
+  dogru: cagri
+  adimlar:
+    - {dk: 0, seviye: warning, mesaj: "312 üründe fiyat 0 TL", baglam: "Toplu fiyat aktarımı 15 dakika önce bitti. Ürünler satışta ve sipariş alınıyor."}
+
+# --- Gerçek iş ama sabahı bekleyebilir ---
+- id: sertifika_20_gun
+  servis: yonetim-paneli
+  kontrol: tls_sertifika
+  dogru: bilet
+  adimlar:
+    - {dk: 0, seviye: critical, mesaj: "TLS sertifikası 20 gün sonra doluyor", baglam: "İç kullanım paneli. Yenileme elle yapılıyor."}
+- id: disk_yavas_dolum
+  servis: log-arsivi
+  kontrol: disk_kullanimi
+  dogru: bilet
+  adimlar:
+    - {dk: 0, seviye: warning, mesaj: "Disk %85 dolu", baglam: "Haftada yaklaşık %1 artıyor. Arşiv sunucusu, kullanıcı trafiği yok."}
+    - {dk: 30, seviye: warning, mesaj: "Disk %85 dolu", baglam: "Değişim yok."}
+- id: yedek_tek_kopya
+  servis: rapor-db
+  kontrol: yedekleme_durumu
+  dogru: bilet
+  basla: [180, 260]
+  adimlar:
+    - {dk: 0, seviye: critical, mesaj: "Gece yedeği başarısız", baglam: "Önceki 13 gecenin yedeği sağlam. Rapor veritabanı, gündüz yeniden üretilebilir."}
+- id: tek_kopya_dustu
+  servis: oneri-api
+  kontrol: kopya_sayisi
+  dogru: bilet
+  adimlar:
+    - {dk: 0, seviye: warning, mesaj: "8 kopyanın 1'i ayağa kalkmıyor", baglam: "Kalan 7 kopyanın yükü %30. Hata oranı ve gecikme normal."}
+    - {dk: 15, seviye: warning, mesaj: "8 kopyanın 1'i ayağa kalkmıyor", baglam: "Kalan 7 kopyanın yükü %31. Hata oranı normal."}
+- id: bagimlilik_acigi
+  servis: yonetim-paneli
+  kontrol: guvenlik_taramasi
+  dogru: bilet
+  adimlar:
+    - {dk: 0, seviye: warning, mesaj: "Bir kütüphanede orta seviye güvenlik açığı", baglam: "Panel yalnızca şirket ağından erişilebilir. Düzeltilmiş sürüm yayımlanmış."}
+- id: yavas_sorgu
+  servis: rapor-db
+  kontrol: yavas_sorgu
+  dogru: bilet
+  adimlar:
+    - {dk: 0, seviye: warning, mesaj: "Aylık özet sorgusu 48 sn sürdü", baglam: "Geçen ay 31 sn idi. Yalnızca gündüz açılan finans ekranında kullanılıyor."}
+- id: kota_yaklasti
+  servis: eposta-gonderici
+  kontrol: saglayici_kotasi
+  dogru: bilet
+  adimlar:
+    - {dk: 0, seviye: warning, mesaj: "Aylık gönderim kotasının %80'i kullanıldı", baglam: "Ayın bitmesine 9 gün var, günde yaklaşık %2 kullanılıyor."}
+
+# --- Gürültü (kimsenin bir şey yapması gerekmiyor) ---
+- id: yedek_sirasinda_cpu
+  servis: siparis-db
+  kontrol: cpu
+  dogru: sustur
+  basla: [180, 215]
+  adimlar:
+    - {dk: 0, seviye: critical, mesaj: "CPU %94", baglam: "Her gece 02:00–03:00 arası yedekleme çalışır. Sorgu gecikmesi normal."}
+    - {dk: 5, seviye: critical, mesaj: "CPU %96", baglam: "Yedekleme %40 tamamlandı. Sorgu gecikmesi normal."}
+    - {dk: 10, seviye: critical, mesaj: "CPU %93", baglam: "Yedekleme %75 tamamlandı. Sorgu gecikmesi normal."}
+- id: test_ortami_dustu
+  servis: staging-odeme-api
+  kontrol: saglik_kontrolu
+  dogru: sustur
+  adimlar:
+    - {dk: 0, seviye: critical, mesaj: "Servis yanıt vermiyor", baglam: "Test ortamı her gece maliyet için kapatılır, 07:00'de açılır."}
+    - {dk: 5, seviye: critical, mesaj: "Servis yanıt vermiyor", baglam: "Test ortamı, planlı kapalı."}
+    - {dk: 10, seviye: critical, mesaj: "Servis yanıt vermiyor", baglam: "Test ortamı, planlı kapalı."}
+    - {dk: 15, seviye: critical, mesaj: "Servis yanıt vermiyor", baglam: "Test ortamı, planlı kapalı."}
+- id: gecikme_sicramasi
+  servis: arama-api
+  kontrol: p99_gecikme
+  dogru: sustur
+  adimlar:
+    - {dk: 0, seviye: warning, mesaj: "p99 gecikme 1 dakika boyunca 900 ms", baglam: "Şu an 180 ms'ye döndü. Dakikada 12 istek vardı."}
+- id: yeniden_baslatma
+  servis: oneri-api
+  kontrol: pod_yeniden_baslama
+  dogru: sustur
+  adimlar:
+    - {dk: 0, seviye: warning, mesaj: "Bir kopya yeniden başladı", baglam: "Planlı sürüm güncellemesi sürüyor, kopyalar sırayla yenileniyor. Hata oranı %0."}
+    - {dk: 3, seviye: warning, mesaj: "Bir kopya yeniden başladı", baglam: "Sürüm güncellemesi 5/8. Hata oranı %0."}
+    - {dk: 6, seviye: warning, mesaj: "Bir kopya yeniden başladı", baglam: "Sürüm güncellemesi 8/8 tamamlandı. Hata oranı %0."}
+- id: bot_taramasi
+  servis: genel-gecit
+  kontrol: http_404
+  dogru: sustur
+  adimlar:
+    - {dk: 0, seviye: warning, mesaj: "404 oranı %11", baglam: "Tek IP bloğundan /wp-admin gibi olmayan yollara istek geliyor. Hepsi reddedildi."}
+    - {dk: 7, seviye: warning, mesaj: "404 oranı %13", baglam: "Aynı IP bloğu. Gerçek kullanıcı hata oranı normal."}
+- id: dusuk_trafik
+  servis: magaza-web
+  kontrol: istek_sayisi
+  dogru: sustur
+  basla: [180, 330]
+  adimlar:
+    - {dk: 0, seviye: critical, mesaj: "İstek sayısı gündüz ortalamasının %7'si", baglam: "Geçen haftanın aynı saatinde %8 idi. Hata oranı %0."}
+    - {dk: 20, seviye: critical, mesaj: "İstek sayısı gündüz ortalamasının %6'sı", baglam: "Geçen haftanın aynı saatinde %6 idi. Hata oranı %0."}
+- id: kendi_duzelen_baglanti
+  servis: kargo-entegrasyonu
+  kontrol: dis_servis_baglantisi
+  dogru: sustur
+  adimlar:
+    - {dk: 0, seviye: critical, mesaj: "Kargo firması API'si 40 sn zaman aşımına uğradı", baglam: "Otomatik yeniden deneme başarılı, bekleyen istek 0."}
+- id: olcum_kesintisi
+  servis: izleme-ajani
+  kontrol: veri_gelmiyor
+  dogru: sustur
+  adimlar:
+    - {dk: 0, seviye: warning, mesaj: "2 dakika ölçüm verisi gelmedi", baglam: "İzleme ajanı kendini güncelledi, veri akışı geri geldi."}
+- id: onbellek_bosaldi
+  servis: katalog-servisi
+  kontrol: onbellek_isabet
+  dogru: sustur
+  basla: [60, 90]
+  adimlar:
+    - {dk: 0, seviye: warning, mesaj: "Önbellek isabet oranı %35", baglam: "Her gece 00:00–00:30 arası önbellek yenilenir. Yanıt süresi sınırın altında."}
+    - {dk: 6, seviye: warning, mesaj: "Önbellek isabet oranı %72", baglam: "Oran yükseliyor. Yanıt süresi sınırın altında."}
+- id: yuk_testi
+  servis: staging-arama-api
+  kontrol: http_5xx
+  dogru: sustur
+  adimlar:
+    - {dk: 0, seviye: critical, mesaj: "5xx oranı %44", baglam: "Performans ekibinin planlı gece yük testi, test ortamı."}
+    - {dk: 8, seviye: critical, mesaj: "5xx oranı %61", baglam: "Yük testi 2. aşamada, test ortamı."}
+    - {dk: 16, seviye: critical, mesaj: "5xx oranı %58", baglam: "Yük testi 3. aşamada, test ortamı."}
+- id: otomatik_olcekleme
+  servis: magaza-web
+  kontrol: kopya_sayisi
+  dogru: sustur
+  adimlar:
+    - {dk: 0, seviye: info, mesaj: "Kopya sayısı 12'den 4'e indi", baglam: "Otomatik ölçekleme gece trafiğine göre küçülttü. CPU %35."}
+- id: zayif_parola_denemesi
+  servis: kimlik-servisi
+  kontrol: basarisiz_giris
+  dogru: sustur
+  adimlar:
+    - {dk: 0, seviye: warning, mesaj: "1 dakikada 60 başarısız giriş", baglam: "Tek IP'den geldi, hız sınırı devreye girip IP'yi engelledi. Başarılı giriş yok."}
