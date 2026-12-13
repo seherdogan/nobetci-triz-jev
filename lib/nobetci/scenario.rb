@@ -5,7 +5,7 @@ require "yaml"
 module Nobetci
   Step = Data.define(:offset, :severity, :message, :context)
 
-  # Elle yazılmış bir alarm hikâyesi ve doğru kararı (truth).
+  # Kurgusal bir alarm hikâyesi ve doğru kararı (truth).
   Scenario = Data.define(:id, :service, :check, :truth, :start_range, :steps) do
     def self.load_all(path = File.expand_path("../../data/senaryolar.yml", __dir__))
       YAML.safe_load_file(path).map { |raw| from_hash(raw) }.freeze

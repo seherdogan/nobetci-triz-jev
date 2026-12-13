@@ -32,7 +32,7 @@ ruby nobetci.rb                     # Ruby 3.4 yeterli, gem kurulmaz
 
 ## Yapamadıklarım
 
-- Gerçek şirket verisi yok; 29 senaryo ve doğru cevapları elle yazıldı.
+- Gerçek şirket verisi yok; 29 senaryo ve doğru cevapları kurgusal.
 - Eksik ya da yanıltıcı bağlam denenmedi; sıfır kaçırma gerçek hayat için garanti değil.
 - Mühendisin yorgunluğu modellenmedi, gerçek bir çağrı sistemine bağlanmadı.
 - %50 sınırındaki kararlar koşudan koşuya değişebiliyor. [Ayrıntılar](#sınırların-ayrıntısı)
@@ -75,7 +75,7 @@ Her kararın süresi ekranda ms olarak yazar. Süre istemcide ölçülür ve ağ
 
 ## Sınırların ayrıntısı
 
-- Gerçek bir şirketin alarm kayıtları yok. 29 senaryo ve doğru cevapları elle yazıldı; sonuçlar yalnızca bu simülasyon için geçerli.
+- Gerçek bir şirketin alarm kayıtları yok. 29 senaryo ve doğru cevapları kurgusal; sonuçlar yalnızca bu simülasyon için geçerli.
 - Doğru cevapları ikinci bir kişi kontrol etmedi. "Sabaha bilet" ile "Sustur" arasındaki sınır tartışılabilir.
 - Mühendisin yorgunluğu modellenmedi. "Öncesi" satırındaki %0 kaçırma, gecede ortalama 33 çağrının hepsine bakıldığını varsayar.
 - Aynı servisin aynı kontrolünde üst üste binen iki ayrı olayı ayırt etmiyor; ikisi tek kayıtta birleşir.

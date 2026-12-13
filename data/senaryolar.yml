@@ -1,4 +1,4 @@
-# Elle yazılmış alarm senaryoları.
+# Kurgusal alarm senaryoları.
 # dogru: cagri | bilet | sustur  -> gerçek etiket. YALNIZCA ölçümde kullanılır, Jev'e gönderilmez.
 # basla: alarmın başlayabileceği dakika aralığı (0 = 23:00, 480 = 07:00).
 # adimlar: aynı alarmın tekrarları; dk ilk alarma göredir.
