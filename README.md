@@ -25,29 +25,17 @@
 
 ## Çalıştırma
 
-Ruby 3.4 yeterli, gem kurulmaz.
-
 ```bash
 export OPENROUTER_API_KEY=...       # PowerShell: $env:OPENROUTER_API_KEY = "..."
-ruby nobetci.rb                     # bir geceyi canlı oynat
-ruby nobetci.rb oyna                # nöbetçi sensin, rakibin Jev
-ruby nobetci.rb sor "Disk %95 dolu, 10 dakikada dolacak"
-ruby nobetci.rb olc --yaz           # 5 koşuluk ölçüm, yukarıdaki tabloyu günceller
-rake test                           # ağsız testler
+ruby nobetci.rb                     # Ruby 3.4 yeterli, gem kurulmaz
 ```
-
-Her kararın süresi ekranda ms olarak yazar. Süre istemcide ölçülür ve ağ gidiş dönüşünü içerir.
 
 ## Yapamadıklarım
 
-- Gerçek bir şirketin alarm kayıtları yok. 29 senaryo ve doğru cevapları elle yazıldı; sonuçlar yalnızca bu simülasyon için geçerli.
-- Doğru cevapları ikinci bir kişi kontrol etmedi. "Sabaha bilet" ile "Sustur" arasındaki sınır tartışılabilir.
-- Mühendisin yorgunluğu modellenmedi. "Öncesi" satırındaki %0 kaçırma, gecede ortalama 33 çağrının hepsine bakıldığını varsayar.
-- Aynı servisin aynı kontrolünde üst üste binen iki ayrı olayı ayırt etmiyor; ikisi tek kayıtta birleşir.
-- 22 olayda sıfır kaçırma, gerçek hayatta da kaçmayacağı anlamına gelmez. Senaryolardaki bağlam notları açık yazılmış; eksik ya da yanıltıcı bağlam denenmedi.
-- Kararlar tam kararlı değil. E-posta kotası alarmı %50 sınırına yakın; aynı gece tekrar oynatılınca bazen telefonu çaldırıyor, bazen çaldırmıyor.
-- Karar süresi genelde 200–400 ms, ama tabloya girmeyen denemelerde 3 saniyeyi geçen iki karar görüldü. Nedeni araştırılmadı.
-- PagerDuty gibi gerçek bir çağrı sistemine bağlı değil.
+- Gerçek şirket verisi yok; 29 senaryo ve doğru cevapları elle yazıldı.
+- Eksik ya da yanıltıcı bağlam denenmedi; sıfır kaçırma gerçek hayat için garanti değil.
+- Mühendisin yorgunluğu modellenmedi, gerçek bir çağrı sistemine bağlanmadı.
+- %50 sınırındaki kararlar koşudan koşuya değişebiliyor. [Ayrıntılar](#sınırların-ayrıntısı)
 
 ## Çözüm nasıl çalışıyor?
 
@@ -72,3 +60,26 @@ Eşiği ayarlamak çelişkiyi çözmez, yalnızca iki zarar arasında yer deği�
 | Bilet ile susturmayı karıştırmak | 1 |
 
 Rozetler: Gece Bekçisi, Uyku Koruyucu, Kusursuz Nöbet.
+
+## Bütün komutlar
+
+```bash
+ruby nobetci.rb                     # bir geceyi canlı oynat
+ruby nobetci.rb oyna                # nöbetçi sensin, rakibin Jev
+ruby nobetci.rb sor "Disk %95 dolu, 10 dakikada dolacak"
+ruby nobetci.rb olc --yaz           # 5 koşuluk ölçüm, baştaki tabloyu günceller
+rake test                           # ağsız testler
+```
+
+Her kararın süresi ekranda ms olarak yazar. Süre istemcide ölçülür ve ağ gidiş dönüşünü içerir.
+
+## Sınırların ayrıntısı
+
+- Gerçek bir şirketin alarm kayıtları yok. 29 senaryo ve doğru cevapları elle yazıldı; sonuçlar yalnızca bu simülasyon için geçerli.
+- Doğru cevapları ikinci bir kişi kontrol etmedi. "Sabaha bilet" ile "Sustur" arasındaki sınır tartışılabilir.
+- Mühendisin yorgunluğu modellenmedi. "Öncesi" satırındaki %0 kaçırma, gecede ortalama 33 çağrının hepsine bakıldığını varsayar.
+- Aynı servisin aynı kontrolünde üst üste binen iki ayrı olayı ayırt etmiyor; ikisi tek kayıtta birleşir.
+- 22 olayda sıfır kaçırma, gerçek hayatta da kaçmayacağı anlamına gelmez. Senaryolardaki bağlam notları açık yazılmış; eksik ya da yanıltıcı bağlam denenmedi.
+- Kararlar tam kararlı değil. E-posta kotası alarmı %50 sınırına yakın; aynı gece tekrar oynatılınca bazen telefonu çaldırıyor, bazen çaldırmıyor.
+- Karar süresi genelde 200–400 ms, ama tabloya girmeyen denemelerde 3 saniyeyi geçen iki karar görüldü. Nedeni araştırılmadı.
+- PagerDuty gibi gerçek bir çağrı sistemine bağlı değil.
